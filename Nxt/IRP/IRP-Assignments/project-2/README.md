@@ -53,34 +53,44 @@ Open `part-e-optimization-events/index.html` directly in a modern browser. Type 
 
 The DOM demo is interactive and can be captured after opening `part-e-optimization-events/index.html` in a browser. Capture a screenshot showing the search field, product list, and discount calculator for submission documentation.
 
-## 4–5 minute project explanation
+## Loom walkthrough script (about 4–5 minutes)
 
-Use the points below as a short presentation. At a relaxed speaking pace, it should take about four to five minutes.
+The bracketed notes are screen cues, not spoken lines. The narration is about 575 words; at a steady pace, it should take roughly four to five minutes.
 
-### 0:00–0:40 — Introduction
+### 0:00–0:35 — Introduce the project
 
-“Hello, I’m presenting QuickCart, a small JavaScript project that demonstrates the language features used in a basic shopping and order flow. I kept it framework-free so the examples focus on JavaScript itself. The project is split into six parts, and each part can be run on its own. Part E is an interactive browser page; the other examples run with Node.js.”
+**On screen:** Show the project folder and README.
 
-### 0:40–1:25 — Objects, classes, and collections
+**Say:** “Hi, this is my QuickCart project. It’s a practical set of modern JavaScript examples built around a simple online shopping flow. I’ll show how the exercises are organized, demonstrate the browser features, and finish with the integrated order summary. It uses plain JavaScript with no external frameworks, so each part focuses on the language features themselves. The project has six parts: five runnable Node examples and one interactive browser demo.”
 
-“Part A starts with a constructor function and a method on its prototype. That means each product can use the same method instead of creating a separate copy. I then use ES6 classes to model products, with electronic and clothing products extending a common product class. This shows inheritance and how `super()` initializes shared product details. I also use template strings, destructuring, rest parameters, and spread syntax.”
+### 0:35–1:25 — Products and shopping-cart data
 
-“In Part B, I use `map()` to calculate line totals, `filter()` to find higher-value items, and `reduce()` to calculate the cart total. A `Map` stores inventory by product ID, while a `Set` removes duplicate email addresses. At the end, I compare `Object.freeze()` with `Object.seal()`: a frozen object's properties cannot change, while a sealed object can still update existing values.”
+**On screen:** Open `part-a-objects-classes/products.js`, then `part-b-array-methods/shopping-cart.js`.
 
-### 1:25–2:10 — JSON and asynchronous work
+**Say:** “Part A starts with a constructor function and a method on its prototype. Each product can share that method instead of creating a separate copy. Then I use ES6 classes for a base product, an electronic product, and a clothing product. This demonstrates inheritance, `super()`, template strings, destructuring, rest parameters, and spread syntax.
 
-“Part C demonstrates what happens when an order is converted to JSON and parsed again. JSON is useful for data exchange, but it does not preserve functions or `undefined` object properties. I also show common edge cases: invalid JSON and circular references both produce errors, so the examples catch and report them.”
+“In Part B, I use `map()` to calculate each line total, `filter()` to find items above a price threshold, and `reduce()` to calculate the cart total. A `Map` stores inventory by product ID, and a `Set` removes duplicate email addresses. I also compare `Object.freeze()` and `Object.seal()`: frozen properties cannot change, while a sealed object can still update existing properties.”
 
-“Part D models order processing three ways: callbacks, promise chains, and async/await. The event-loop example shows that synchronous code runs first, then promise callbacks, then timer callbacks. Finally, I use `Promise.all()`, `Promise.allSettled()`, `Promise.race()`, and `Promise.any()` with simulated product, payment, and delivery requests to show how each one handles multiple asynchronous tasks.”
+### 1:25–2:05 — JSON and asynchronous processing
 
-### 2:10–3:05 — Browser performance and events
+**On screen:** Briefly show `json-handling.js` and `order-processing.js`, then switch to the terminal output.
 
-“Part E is the interactive part. Search is debounced, so it waits until I pause typing before filtering products. The scroll handler is throttled, so it does not run continuously during a scroll. The discount calculator uses memoization: it saves the first result and reports a cache hit when I repeat the calculation.”
+**Say:** “Part C shows how an order changes when it is converted to JSON and parsed again. JSON keeps data, but it drops functions and `undefined` object properties. I also demonstrate invalid JSON and a circular reference, and report the errors instead of letting the examples stop unexpectedly.
 
-“The product buttons also demonstrate DOM events. The bubble button lets the click travel up to a parent listener, the stop button calls `stopPropagation()`, and the remove button is handled through event delegation. Delegation lets one listener handle buttons in the product list, including items created as the page renders.”
+“Part D processes an order with callbacks, Promises, and async/await. The event-loop example shows that synchronous code runs first, then Promise callbacks, and then timer callbacks. I also simulate product, payment, and delivery requests to show how `Promise.all()`, `allSettled()`, `race()`, and `any()` handle multiple results.”
 
-### 3:05–4:05 — Integrated order and wrap-up
+### 2:05–3:10 — Demonstrate the browser features
 
-“Part F brings these ideas together. I create product instances, calculate line totals from the product data, filter high-value items, and use a `Set` for unique product IDs and a `Map` for inventory. I freeze the order configuration, serialize the order as JSON, and use async/await to simulate confirmation. The final summary is calculated from the products; the ₹69,000 total is not hardcoded.”
+**On screen:** Open the live demo. Search for “mouse” and pause; click “Bubble demo,” “Stop propagation,” and “Remove”; run the discount button twice; scroll.
 
-“Overall, QuickCart shows how modern JavaScript can organize data, process collections, handle asynchronous steps, and respond efficiently to user interaction. I kept each example small enough to run and inspect, while Part F demonstrates how the separate concepts can work together. Thank you.”
+**Say:** “Part E is the interactive browser demo. The search uses debouncing, so it waits until I stop typing before showing results. The scroll handler uses throttling, which limits how often it runs. The discount calculator uses memoization: the first click calculates the discount, and the next click reuses the saved result.
+
+“These product buttons demonstrate DOM events too. ‘Bubble demo’ lets a click reach the parent listener. ‘Stop propagation’ prevents that click from travelling farther up the page. ‘Remove’ is handled through event delegation, so one list listener can handle buttons for all the products. You can see the same features in the page without installing any extra packages.”
+
+### 3:10–4:10 — Show the integrated order and wrap up
+
+**On screen:** Open `part-f-integration/quickcart.js` and run `node part-f-integration/quickcart.js`.
+
+**Say:** “Part F brings the ideas together. I create product instances, calculate each line total from the product data, and use array methods to prepare the order. A `Set` keeps the product IDs unique, a `Map` represents the inventory, and a frozen object stores the order configuration. The program serializes the order, waits for an asynchronous confirmation, and prints a readable summary. The final total is calculated from the products and comes to ₹69,000; it isn’t hardcoded.
+
+“That’s the QuickCart project. It moves from individual JavaScript concepts to a complete order summary, while the browser demo shows how those ideas can support real user interactions. Thank you for watching.”
