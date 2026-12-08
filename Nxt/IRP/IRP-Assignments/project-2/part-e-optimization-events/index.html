@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickCart | Performance &amp; DOM Events</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">QUICKCART · JAVASCRIPT PRACTICAL</p>
+        <h1>Performance &amp; DOM Events</h1>
+        <p>Debounced search, throttled scroll handling, memoization and event delegation.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="search-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TASK 1 · DEBOUNCE</p>
+            <h2 id="search-title">Find a product</h2>
+          </div>
+          <span class="badge">500 ms delay</span>
+        </div>
+        <label for="search-input">Search products</label>
+        <input id="search-input" type="search" placeholder="Try “mouse”" autocomplete="off" />
+        <p id="search-status" class="status" aria-live="polite">Type to search the catalog.</p>
+        <ul id="search-results" class="product-list" aria-live="polite"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="events-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TASKS 2 &amp; 4 · THROTTLE &amp; EVENTS</p>
+            <h2 id="events-title">Event delegation playground</h2>
+          </div>
+          <span class="badge">Scroll: 1000 ms</span>
+        </div>
+        <p class="hint">Click “Bubble demo” to see the parent handler; “Stop propagation” prevents it. Remove buttons use one delegated listener.</p>
+        <ul id="product-list" class="product-list"></ul>
+        <p id="event-status" class="status" aria-live="polite">Ready.</p>
+      </section>
+
+      <section class="panel memo-panel" aria-labelledby="memo-title">
+        <div>
+          <p class="eyebrow">TASK 3 · MEMOIZATION</p>
+          <h2 id="memo-title">Discount calculator</h2>
+          <p>Run the same inputs twice to see the cached result.</p>
+        </div>
+        <button id="memo-button" type="button">Calculate 10% off ₹5,000</button>
+        <p id="memo-status" class="status" aria-live="polite">No calculation yet.</p>
+      </section>
+
+      <footer id="scroll-footer">Scroll to test the throttled handler.</footer>
+    </main>
+  </body>
+</html>
