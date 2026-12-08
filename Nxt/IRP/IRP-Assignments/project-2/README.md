@@ -25,6 +25,11 @@ node part-f-integration/quickcart.js
 
 Open `part-e-optimization-events/index.html` directly in a modern browser. Type into the search field and pause for 500 ms, scroll the page, use the discount button twice, and try the three event buttons on a product. The demo logs the bubbling example to the browser console.
 
+## Public links
+
+- **GitHub:** [QuickCart assignment source](https://github.com/mabhiabhiram-cell/advanced-javascript-practical-assignment/tree/main/Nxt/IRP/IRP-Assignments/project-2)
+- **Live demo:** [Quick Cart on Netlify](https://quick-cart-196.netlify.app)
+
 ## Parts
 
 - **Part A — Objects, prototypes and classes:** shares a prototype method across constructor-created products; shows class inheritance, `super()`, arrow functions, template literals, destructuring, rest and spread.
