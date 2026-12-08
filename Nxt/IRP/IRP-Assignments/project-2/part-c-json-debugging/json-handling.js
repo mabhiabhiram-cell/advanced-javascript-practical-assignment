@@ -9,6 +9,7 @@ const order = {
   calculateTax: () => 500,
 };
 
+// JSON keeps data, but it does not preserve functions or undefined object fields.
 const serializedOrder = JSON.stringify(order);
 const parsedOrder = JSON.parse(serializedOrder);
 console.log("Serialized order:", serializedOrder);
@@ -29,15 +30,16 @@ console.log("Q3:", JSON.stringify({ price: NaN, discount: Infinity }));
 try {
   JSON.parse("{name: 'Rahul', age: 25}");
 } catch (error) {
-  console.log("Q4: SyntaxError - invalid JSON requires quoted property names and double-quoted strings.");
+  console.log(`Q4: ${error.name} - ${error.message}`);
 }
 
+// Circular objects cannot be converted to JSON.
 const user = { name: "Rahul" };
 user.self = user;
 try {
   JSON.stringify(user);
 } catch (error) {
-  console.log("Q5: TypeError - circular references cannot be serialized.");
+  console.log(`Q5: ${error.name} - ${error.message}`);
 }
 
 console.log(

@@ -52,3 +52,35 @@ Open `part-e-optimization-events/index.html` directly in a modern browser. Type 
 ## DOM demo screenshot
 
 The DOM demo is interactive and can be captured after opening `part-e-optimization-events/index.html` in a browser. Capture a screenshot showing the search field, product list, and discount calculator for submission documentation.
+
+## 4–5 minute project explanation
+
+Use the points below as a short presentation. At a relaxed speaking pace, it should take about four to five minutes.
+
+### 0:00–0:40 — Introduction
+
+“Hello, I’m presenting QuickCart, a small JavaScript project that demonstrates the language features used in a basic shopping and order flow. I kept it framework-free so the examples focus on JavaScript itself. The project is split into six parts, and each part can be run on its own. Part E is an interactive browser page; the other examples run with Node.js.”
+
+### 0:40–1:25 — Objects, classes, and collections
+
+“Part A starts with a constructor function and a method on its prototype. That means each product can use the same method instead of creating a separate copy. I then use ES6 classes to model products, with electronic and clothing products extending a common product class. This shows inheritance and how `super()` initializes shared product details. I also use template strings, destructuring, rest parameters, and spread syntax.”
+
+“In Part B, I use `map()` to calculate line totals, `filter()` to find higher-value items, and `reduce()` to calculate the cart total. A `Map` stores inventory by product ID, while a `Set` removes duplicate email addresses. At the end, I compare `Object.freeze()` with `Object.seal()`: a frozen object's properties cannot change, while a sealed object can still update existing values.”
+
+### 1:25–2:10 — JSON and asynchronous work
+
+“Part C demonstrates what happens when an order is converted to JSON and parsed again. JSON is useful for data exchange, but it does not preserve functions or `undefined` object properties. I also show common edge cases: invalid JSON and circular references both produce errors, so the examples catch and report them.”
+
+“Part D models order processing three ways: callbacks, promise chains, and async/await. The event-loop example shows that synchronous code runs first, then promise callbacks, then timer callbacks. Finally, I use `Promise.all()`, `Promise.allSettled()`, `Promise.race()`, and `Promise.any()` with simulated product, payment, and delivery requests to show how each one handles multiple asynchronous tasks.”
+
+### 2:10–3:05 — Browser performance and events
+
+“Part E is the interactive part. Search is debounced, so it waits until I pause typing before filtering products. The scroll handler is throttled, so it does not run continuously during a scroll. The discount calculator uses memoization: it saves the first result and reports a cache hit when I repeat the calculation.”
+
+“The product buttons also demonstrate DOM events. The bubble button lets the click travel up to a parent listener, the stop button calls `stopPropagation()`, and the remove button is handled through event delegation. Delegation lets one listener handle buttons in the product list, including items created as the page renders.”
+
+### 3:05–4:05 — Integrated order and wrap-up
+
+“Part F brings these ideas together. I create product instances, calculate line totals from the product data, filter high-value items, and use a `Set` for unique product IDs and a `Map` for inventory. I freeze the order configuration, serialize the order as JSON, and use async/await to simulate confirmation. The final summary is calculated from the products; the ₹69,000 total is not hardcoded.”
+
+“Overall, QuickCart shows how modern JavaScript can organize data, process collections, handle asynchronous steps, and respond efficiently to user interaction. I kept each example small enough to run and inspect, while Part F demonstrates how the separate concepts can work together. Thank you.”

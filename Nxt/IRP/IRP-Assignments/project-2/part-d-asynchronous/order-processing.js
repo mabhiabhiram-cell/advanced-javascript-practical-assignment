@@ -21,6 +21,7 @@ function sendConfirmation(callback) {
   }, 1000);
 }
 
+// Promise versions let us chain the same steps or await them one at a time.
 const validateOrderPromise = () =>
   new Promise((resolve) => {
     setTimeout(() => {
@@ -73,6 +74,7 @@ function createApis() {
   return [productsAPI(), paymentAPI(), deliveryAPI()];
 }
 
+// Each combinator gets its own set of simulated API calls.
 async function demonstratePromiseCombinators() {
   const allResults = Promise.all(createApis())
     .then((results) => console.log("Promise.all:", results))
@@ -90,20 +92,6 @@ async function demonstratePromiseCombinators() {
   await Promise.all([allResults, settledResults, raceResult, anyResult]);
 }
 
-function runCallbackSequence() {
-  validateOrder(() =>
-    processPayment(() => sendConfirmation(() => console.log("Callback flow complete."))),
-  );
-}
-
-function runPromiseSequence() {
-  validateOrderPromise()
-    .then(() => processPaymentPromise())
-    .then(() => sendConfirmationPromise())
-    .then(() => console.log("Promise flow complete."))
-    .catch((error) => console.error("Promise flow failed:", error));
-}
-
 function showEventLoopOrder() {
   console.log("\nEvent loop:");
   console.log("Order Started");
@@ -114,6 +102,8 @@ function showEventLoopOrder() {
 
 async function main() {
   showEventLoopOrder();
+
+  // The nesting here is intentional: it shows how callback-based steps fit together.
   console.log("\nCallback flow:");
   await new Promise((resolve) => {
     validateOrder(() =>

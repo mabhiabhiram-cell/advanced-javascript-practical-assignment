@@ -14,6 +14,7 @@ function debounce(callback, delay) {
   };
 }
 
+// Unlike debounce, throttle lets the handler run at most once per time window.
 function throttle(callback, delay) {
   let lastRun = 0;
   return function (...args) {
@@ -92,12 +93,6 @@ function renderProducts() {
         button.dataset.action = action;
         button.textContent = label;
         if (action === "remove") button.className = "remove-button";
-        if (action === "stop") {
-          button.addEventListener("click", (event) => {
-            event.stopPropagation();
-            eventStatus.textContent = "Child button stopped the click before it reached the list and its parent.";
-          });
-        }
         actions.append(button);
       });
 
@@ -118,14 +113,22 @@ productList.addEventListener("click", (event) => {
 
   const productRow = button.closest(".product-row");
   const productName = productRow.querySelector(".product-details").textContent;
-  if (button.dataset.action === "remove") {
-    productRow.remove();
-    eventStatus.textContent = `${productName} removed using event delegation.`;
-  } else if (button.dataset.action === "bubble") {
-    eventStatus.textContent = `Child button clicked: ${productName}. Check the console for the parent handler.`;
+  switch (button.dataset.action) {
+    case "remove":
+      productRow.remove();
+      eventStatus.textContent = `${productName} removed using event delegation.`;
+      break;
+    case "bubble":
+      eventStatus.textContent = `Child button clicked: ${productName}. Check the console for the parent handler.`;
+      break;
+    case "stop":
+      event.stopPropagation();
+      eventStatus.textContent = "Click propagation stopped before it reached the parent handler.";
+      break;
   }
 });
 
+// This listener is on the panel, so only clicks that bubble up to it are logged.
 document.querySelector("#events-title").closest(".panel").addEventListener("click", (event) => {
   const button = event.target.closest('button[data-action="bubble"]');
   if (button && productList.contains(button)) {

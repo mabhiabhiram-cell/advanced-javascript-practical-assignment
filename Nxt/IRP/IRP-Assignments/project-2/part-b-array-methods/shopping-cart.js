@@ -8,11 +8,12 @@ const cart = [
   { id: 105, name: "Headphones", price: 2500, quantity: 2, category: "Accessories" },
 ];
 
+// map() makes a display-friendly list without changing the original cart.
 const itemTotals = cart.map(({ name, price, quantity }) => ({
   name,
   total: price * quantity,
 }));
-const productsAbove2000 = cart.filter(
+const itemsOver2000 = cart.filter(
   ({ price, quantity }) => price * quantity > 2000,
 );
 const cartTotal = cart.reduce(
@@ -26,7 +27,7 @@ const electronicsTotal = cart
 console.log("Item totals:", itemTotals);
 console.log(
   "Products with line totals above ₹2,000:",
-  productsAbove2000.map(({ name }) => name),
+  itemsOver2000.map(({ name }) => name),
 );
 console.log(`Cart total: ₹${cartTotal}`);
 console.log("Cart items:");
@@ -35,6 +36,7 @@ cart.forEach(({ name, category, quantity }) =>
 );
 console.log(`Electronics total: ₹${electronicsTotal}`);
 
+// Map gives us a convenient way to find or update an item by its ID.
 const inventory = new Map(cart.map((product) => [product.id, { ...product }]));
 console.log("\nInventory item 101:", inventory.get(101));
 inventory.get(102).quantity += 1;
@@ -42,15 +44,16 @@ inventory.delete(105);
 console.log("Inventory after updating Mouse and deleting Headphones:");
 inventory.forEach((product, id) => console.log(id, product));
 
-const emails = [
+const customerEmails = [
   "rahul@gmail.com",
   "priya@gmail.com",
   "rahul@gmail.com",
   "arjun@gmail.com",
   "priya@gmail.com",
 ];
-console.log("\nUnique emails:", [...new Set(emails)]);
+console.log("\nUnique emails:", [...new Set(customerEmails)]);
 
+// Frozen values cannot change; sealed values can change but cannot be added or removed.
 const productConfig = { name: "Laptop", price: 50000, stock: 20 };
 const frozenConfig = Object.freeze({ ...productConfig });
 const sealedConfig = Object.seal({ ...productConfig });
@@ -59,6 +62,7 @@ function attemptChange(label, operation) {
   try {
     operation();
   } catch (error) {
+    // These errors are expected: the examples deliberately try forbidden changes.
     console.log(`${label}: ${error.message}`);
   }
 }

@@ -1,6 +1,6 @@
 "use strict";
 
-// Keep the constructor exercise scoped separately from the class exercise.
+// Both examples use the name Product, so the constructor example gets its own scope.
 const prototypeProducts = (() => {
   function Product(productName, price, category) {
     this.productName = productName;
@@ -53,12 +53,12 @@ class ClothingProduct extends Product {
   }
 }
 
-const finalPrice = (price, discountPercentage) =>
+const calculateFinalPrice = (price, discountPercentage) =>
   price - (price * discountPercentage) / 100;
-const customer = { name: "Rahul", email: "rahul@gmail.com", city: "Mumbai" };
-const { name, email } = customer;
-const confirmation = `Hello ${name}, your order of Laptop is confirmed. Total: ₹${finalPrice(50000, 0)}`;
-const calculateTotal = (...prices) =>
+const customerInfo = { name: "Rahul", email: "rahul@gmail.com", city: "Mumbai" };
+const { name, email } = customerInfo;
+const confirmationMessage = `Hello ${name}, your order of Laptop is confirmed. Total: ₹${calculateFinalPrice(50000, 0)}`;
+const addPrices = (...prices) =>
   prices.reduce((total, price) => total + price, 0);
 
 const originalProduct = { productName: "Laptop", price: 50000 };
@@ -66,13 +66,14 @@ const discountedProduct = { ...originalProduct, price: 47500 };
 const electronic = new ElectronicProduct("Laptop", 50000, "QuickTech");
 const clothing = new ClothingProduct("Jacket", 3500, "M");
 
+// Show the constructor/prototype example, followed by the class-based examples.
 console.log("Prototype products:");
 prototypeProducts.forEach((product) => console.log(product.displayProduct()));
 console.log("\nClass products:");
 console.log(electronic.getProductDetails(), "-", electronic.getWarrantyDetails());
 console.log(clothing.getProductDetails(), "-", clothing.getSizeLabel());
 console.log("\nCheckout syntax:");
-console.log(confirmation);
+console.log(confirmationMessage);
 console.log(`Customer email: ${email}`);
-console.log(`Total of sample prices: ₹${calculateTotal(50000, 800, 1500)}`);
+console.log(`Total of sample prices: ₹${addPrices(50000, 800, 1500)}`);
 console.log("Original and copied product:", originalProduct, discountedProduct);

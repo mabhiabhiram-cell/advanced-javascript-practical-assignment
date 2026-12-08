@@ -18,6 +18,7 @@ const products = [
   new Product(4, "Keyboard", 2000, 1),
 ];
 
+// Build each line total once, then use that data for the summary and total.
 const productTotals = products.map(({ id, name, price, quantity }) => ({
   id,
   name,
@@ -41,13 +42,8 @@ const order = {
 
 async function confirmOrder() {
   console.log("Order Status: Processing...");
-  try {
-    await new Promise((resolve) => setTimeout(resolve, 300));
-    return "Confirmed Successfully!";
-  } catch (error) {
-    console.error("Order confirmation failed:", error);
-    throw error;
-  }
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  return "Confirmed Successfully!";
 }
 
 async function main() {
